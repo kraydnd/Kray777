@@ -14,16 +14,17 @@
 }
 
 body {
-    background: black;
+    background: #000;
     color: white;
     font-family: Arial, sans-serif;
     overflow: hidden;
 }
 
+/* VIDEO BACKGROUND */
 .video-background {
     position: fixed;
     inset: 0;
-    z-index: -1;
+    z-index: -5;
 }
 
 .video-background video {
@@ -36,9 +37,92 @@ body {
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(0,0,0,0.35);
+    background: rgba(0,0,0,0.42);
 }
 
+/* ANIMATED BACKGROUND GLOW */
+.background-glow {
+    position: fixed;
+    inset: -20%;
+    z-index: -3;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 25% 50%,
+        rgba(100,100,255,0.12), transparent 45%),
+        radial-gradient(ellipse at 75% 40%,
+        rgba(255,255,255,0.10), transparent 45%);
+    animation: glowMove 12s ease-in-out infinite alternate;
+}
+
+@keyframes glowMove {
+    from { transform: scale(1); opacity: .5; }
+    to { transform: scale(1.15); opacity: .9; }
+}
+
+/* SOFT SMOKE EFFECT */
+.smoke {
+    position: fixed;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    filter: blur(75px);
+    opacity: .10;
+    pointer-events: none;
+    z-index: -2;
+    background: #fff;
+    animation: smokeMove 18s ease-in-out infinite alternate;
+}
+
+.smoke.one {
+    top: 10%;
+    left: -100px;
+}
+
+.smoke.two {
+    bottom: -120px;
+    right: -80px;
+    animation-delay: -8s;
+    background: #7777ff;
+}
+
+@keyframes smokeMove {
+    from { transform: translate(0, 0) scale(.9); }
+    to { transform: translate(100px, -60px) scale(1.2); }
+}
+
+/* FLOATING STARS */
+#stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 6px white;
+    opacity: 0;
+    animation: starFloat linear infinite;
+}
+
+@keyframes starFloat {
+    0% {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    20% { opacity: .8; }
+    80% { opacity: .6; }
+    100% {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+}
+
+/* MAIN CONTENT */
 .content {
     height: 100vh;
     display: flex;
@@ -47,19 +131,47 @@ body {
     flex-direction: column;
     text-align: center;
     position: relative;
-    z-index: 1;
+    z-index: 2;
+    animation: fadeIn 2s ease forwards;
+    opacity: 0;
 }
 
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* PREMIUM TITLE */
 h1 {
     font-size: clamp(40px, 8vw, 90px);
     letter-spacing: 12px;
-    text-shadow: 0 0 12px white;
+    color: white;
+    text-shadow:
+        0 0 5px white,
+        0 0 15px rgba(255,255,255,.8),
+        0 0 35px rgba(255,255,255,.5);
+    animation: titleGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    from {
+        text-shadow:
+            0 0 5px white,
+            0 0 15px rgba(255,255,255,.6);
+    }
+    to {
+        text-shadow:
+            0 0 10px white,
+            0 0 25px white,
+            0 0 45px rgba(255,255,255,.6);
+    }
 }
 
 p {
     margin-top: 15px;
     letter-spacing: 5px;
     color: #ccc;
+    font-size: 13px;
+    animation: fadeIn 3s ease forwards;
 }
 
 /* THIN MOUSE TRAIL */
@@ -76,20 +188,43 @@ p {
 
 <body>
 
+<!-- VIDEO -->
 <div class="video-background">
     <video autoplay muted loop playsinline>
         <source src="celestial-veil.960x540.mp4" type="video/mp4">
     </video>
 </div>
 
+<!-- BACKGROUND EFFECTS -->
+<div class="background-glow"></div>
+<div class="smoke one"></div>
+<div class="smoke two"></div>
+<div id="stars"></div>
+
+<!-- CONTENT -->
 <div class="content">
     <h1>Kray4u</h1>
     <p>WELCOME TO MY WEBSITE</p>
 </div>
 
+<!-- MOUSE TRAIL -->
 <canvas id="cursorTrail"></canvas>
 
 <script>
+/* FLOATING STARS */
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 22; i++) {
+    const star = document.createElement("span");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDuration = (5 + Math.random() * 7) + "s";
+    star.style.animationDelay = (Math.random() * 8) + "s";
+    stars.appendChild(star);
+}
+
+/* LIGHTWEIGHT MOUSE TRAIL */
 const canvas = document.getElementById("cursorTrail");
 const ctx = canvas.getContext("2d");
 
@@ -98,7 +233,6 @@ let animationRunning = false;
 
 function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-
     canvas.width = innerWidth * dpr;
     canvas.height = innerHeight * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -114,9 +248,7 @@ window.addEventListener("pointermove", (e) => {
         life: 1
     });
 
-    if (points.length > 35) {
-        points.shift();
-    }
+    if (points.length > 35) points.shift();
 
     if (!animationRunning) {
         animationRunning = true;
@@ -136,16 +268,18 @@ function animate() {
     if (points.length > 1) {
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
-        ctx.beginPath();
-        ctx.moveTo(points[0].x, points[0].y);
 
         for (let i = 1; i < points.length; i++) {
-            ctx.lineTo(points[i].x, points[i].y);
-        }
+            const p1 = points[i - 1];
+            const p2 = points[i];
 
-        ctx.strokeStyle = "rgba(255,255,255,0.8)";
-        ctx.lineWidth = 2;
-        ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(255,255,255,${p2.life * 0.8})`;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        }
     }
 
     if (points.length > 0) {
