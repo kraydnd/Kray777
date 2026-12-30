@@ -47,8 +47,8 @@ body {
     z-index: 1;
     pointer-events: none;
     background:
-        radial-gradient(circle at 20% 40%, rgba(100,100,255,.18), transparent 40%),
-        radial-gradient(circle at 80% 60%, rgba(255,255,255,.14), transparent 40%);
+        radial-gradient(circle at 20% 40%, rgba(100,30,30,.18), transparent 40%),
+        radial-gradient(circle at 80% 60%, rgba(255,40,20,.10), transparent 40%);
     animation: glow 8s ease-in-out infinite alternate;
 }
 
@@ -63,9 +63,9 @@ body {
     width: 300px;
     height: 300px;
     border-radius: 50%;
-    background: white;
+    background: #ff2020;
     filter: blur(80px);
-    opacity: .12;
+    opacity: .09;
     pointer-events: none;
     z-index: 2;
     animation: smoke 15s ease-in-out infinite alternate;
@@ -79,7 +79,6 @@ body {
 .smoke.two {
     bottom: -100px;
     right: -100px;
-    background: #7777ff;
     animation-delay: -7s;
 }
 
@@ -88,7 +87,7 @@ body {
     to { transform: translate(100px,-50px) scale(1.2); }
 }
 
-/* STARS */
+/* FLOATING STARS */
 #stars {
     position: fixed;
     inset: 0;
@@ -98,20 +97,20 @@ body {
 
 .star {
     position: absolute;
-    width: 3px;
-    height: 3px;
+    width: 2px;
+    height: 2px;
     background: white;
     border-radius: 50%;
-    box-shadow: 0 0 8px 2px rgba(255,255,255,.8);
+    box-shadow: 0 0 7px white;
     animation: twinkle 3s ease-in-out infinite alternate;
 }
 
 @keyframes twinkle {
     from { opacity: .15; transform: scale(.7); }
-    to { opacity: 1; transform: scale(1.3); }
+    to { opacity: .9; transform: scale(1.3); }
 }
 
-/* CONTENT */
+/* MAIN CONTENT */
 .content {
     position: relative;
     z-index: 4;
@@ -129,7 +128,7 @@ body {
     to { opacity: 1; }
 }
 
-/* TITLE */
+/* PREMIUM TITLE */
 h1 {
     font-size: clamp(40px, 8vw, 90px);
     letter-spacing: 12px;
@@ -152,13 +151,13 @@ p {
     color: #ddd;
 }
 
-/* MOUSE TRAIL */
+/* RED INFERNO TRAIL */
 #cursorTrail {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
-    z-index: 10;
+    z-index: 99999;
     pointer-events: none;
 }
 </style>
@@ -175,7 +174,6 @@ p {
 <div class="background-glow"></div>
 <div class="smoke one"></div>
 <div class="smoke two"></div>
-
 <div id="stars"></div>
 
 <div class="content">
@@ -186,10 +184,10 @@ p {
 <canvas id="cursorTrail"></canvas>
 
 <script>
-/* CREATE STARS */
+/* FLOATING STARS */
 const stars = document.getElementById("stars");
 
-for (let i = 0; i < 30; i++) {
+for (let i = 0; i < 24; i++) {
     const star = document.createElement("span");
     star.className = "star";
     star.style.left = Math.random() * 100 + "%";
@@ -199,17 +197,22 @@ for (let i = 0; i < 30; i++) {
     stars.appendChild(star);
 }
 
-/* MOUSE TRAIL */
+/* RED INFERNO MOUSE TRAIL */
 const canvas = document.getElementById("cursorTrail");
 const ctx = canvas.getContext("2d");
 
 let points = [];
+let sparks = [];
 let running = false;
+let lastMouse = null;
+let sparkCounter = 0;
 
 function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
     canvas.width = innerWidth * dpr;
     canvas.height = innerHeight * dpr;
+
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
@@ -217,13 +220,45 @@ resize();
 window.addEventListener("resize", resize);
 
 window.addEventListener("pointermove", e => {
-    points.push({
-        x: e.clientX,
-        y: e.clientY,
-        life: 1
-    });
+    const current = { x: e.clientX, y: e.clientY };
 
-    if (points.length > 35) points.shift();
+    if (!lastMouse) {
+        lastMouse = current;
+        points.push({ ...current, life: 1 });
+    } else {
+        const dx = current.x - lastMouse.x;
+        const dy = current.y - lastMouse.y;
+        const distance = Math.hypot(dx, dy);
+        const steps = Math.min(8, Math.max(1, Math.ceil(distance / 12)));
+
+        for (let i = 1; i <= steps; i++) {
+            const t = i / steps;
+
+            const x = lastMouse.x + dx * t;
+            const y = lastMouse.y + dy * t;
+
+            points.push({ x, y, life: 1 });
+
+            sparkCounter++;
+
+            if (sparkCounter % 4 === 0 && sparks.length < 45) {
+                sparks.push({
+                    x,
+                    y,
+                    vx: (Math.random() - .5) * 2,
+                    vy: -Math.random() * 2 - .4,
+                    life: 1,
+                    size: Math.random() * 2 + 1
+                });
+            }
+        }
+
+        lastMouse = current;
+    }
+
+    if (points.length > 65) {
+        points.splice(0, points.length - 65);
+    }
 
     if (!running) {
         running = true;
@@ -237,23 +272,67 @@ function draw() {
     points.forEach(p => p.life -= .035);
     points = points.filter(p => p.life > 0);
 
+    /* FLAME TRAIL */
     if (points.length > 1) {
         ctx.lineCap = "round";
+        ctx.lineJoin = "round";
 
         for (let i = 1; i < points.length; i++) {
+            const a = points[i - 1];
+            const b = points[i];
+            const life = Math.min(a.life, b.life);
+
             ctx.beginPath();
-            ctx.moveTo(points[i-1].x, points[i-1].y);
-            ctx.lineTo(points[i].x, points[i].y);
-            ctx.strokeStyle = `rgba(255,255,255,${points[i].life})`;
-            ctx.lineWidth = 2;
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+
+            ctx.strokeStyle = `rgba(255,35,0,${life * .45})`;
+            ctx.lineWidth = 5;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+
+            ctx.strokeStyle = `rgba(255,125,25,${life * .8})`;
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+
+            ctx.strokeStyle = `rgba(255,245,220,${life * .9})`;
+            ctx.lineWidth = 1;
             ctx.stroke();
         }
     }
 
-    if (points.length) {
+    /* FLYING EMBERS */
+    for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vy += .025;
+        s.life -= .025;
+
+        if (s.life <= 0) {
+            sparks.splice(i, 1);
+            continue;
+        }
+
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size * s.life, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,${Math.floor(70 + 100 * s.life)},20,${s.life})`;
+        ctx.fill();
+    }
+
+    if (points.length > 0 || sparks.length > 0) {
         requestAnimationFrame(draw);
     } else {
         running = false;
+        lastMouse = null;
         ctx.clearRect(0, 0, innerWidth, innerHeight);
     }
 }
