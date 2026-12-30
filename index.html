@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Kray777</title>
 
 <style>
@@ -46,9 +47,11 @@ body {
     inset: 0;
     z-index: 1;
     pointer-events: none;
+
     background:
         radial-gradient(ellipse at 20% 40%, rgba(255,20,20,.15), transparent 45%),
         radial-gradient(ellipse at 80% 60%, rgba(180,0,0,.13), transparent 45%);
+
     animation: glow 9s ease-in-out infinite alternate;
 }
 
@@ -57,7 +60,7 @@ body {
     to { opacity: 1; }
 }
 
-/* SMOKE */
+/* SMOKE EFFECT */
 .smoke {
     position: fixed;
     width: 300px;
@@ -68,6 +71,7 @@ body {
     opacity: .09;
     pointer-events: none;
     z-index: 2;
+
     animation: smoke 18s ease-in-out infinite alternate;
 }
 
@@ -84,8 +88,12 @@ body {
 }
 
 @keyframes smoke {
-    from { transform: translate(0,0) scale(.8); }
-    to { transform: translate(100px,-50px) scale(1.2); }
+    from {
+        transform: translate(0,0) scale(.8);
+    }
+    to {
+        transform: translate(100px,-50px) scale(1.2);
+    }
 }
 
 /* FLOATING STARS */
@@ -103,6 +111,7 @@ body {
     background: white;
     border-radius: 50%;
     box-shadow: 0 0 7px white;
+
     animation: twinkle 3s ease-in-out infinite alternate;
 }
 
@@ -111,16 +120,18 @@ body {
     to { opacity: .9; }
 }
 
-/* CONTENT */
+/* MAIN CONTENT */
 .content {
     position: relative;
     z-index: 4;
     height: 100vh;
+
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
     text-align: center;
+
     animation: fadeIn 2s ease forwards;
     opacity: 0;
 }
@@ -129,24 +140,32 @@ body {
     to { opacity: 1; }
 }
 
-/* PREMIUM TITLE */
+/* GLOWING TITLE */
 h1 {
     font-size: clamp(40px, 8vw, 90px);
     letter-spacing: 12px;
     color: white;
+
     text-shadow:
         0 0 8px white,
         0 0 20px rgba(255,255,255,.8),
         0 0 40px rgba(255,40,40,.7);
+
     animation: titleGlow 3s ease-in-out infinite alternate;
 }
 
 @keyframes titleGlow {
     from {
-        text-shadow: 0 0 8px white, 0 0 20px rgba(255,50,50,.5);
+        text-shadow:
+            0 0 8px white,
+            0 0 20px rgba(255,50,50,.5);
     }
+
     to {
-        text-shadow: 0 0 15px white, 0 0 35px red, 0 0 55px rgba(255,0,0,.7);
+        text-shadow:
+            0 0 15px white,
+            0 0 35px red,
+            0 0 55px rgba(255,0,0,.7);
     }
 }
 
@@ -157,7 +176,7 @@ p {
     font-size: 13px;
 }
 
-/* RED INFERNO MOUSE TRAIL */
+/* MOUSE TRAIL CANVAS */
 #cursorTrail {
     position: fixed;
     inset: 0;
@@ -171,7 +190,7 @@ p {
 
 <body>
 
-<!-- VIDEO -->
+<!-- VIDEO BACKGROUND -->
 <div class="video-background">
     <video autoplay muted loop playsinline>
         <source src="celestial-veil.960x540.mp4" type="video/mp4">
@@ -180,8 +199,10 @@ p {
 
 <!-- BACKGROUND EFFECTS -->
 <div class="background-glow"></div>
+
 <div class="smoke one"></div>
 <div class="smoke two"></div>
+
 <div id="stars"></div>
 
 <!-- WEBSITE CONTENT -->
@@ -190,24 +211,28 @@ p {
     <p>WELCOME TO MY WEBSITE</p>
 </div>
 
-<!-- MOUSE TRAIL CANVAS -->
+<!-- MOUSE TRAIL -->
 <canvas id="cursorTrail"></canvas>
 
 <script>
+
 /* FLOATING STARS */
 const stars = document.getElementById("stars");
 
 for (let i = 0; i < 24; i++) {
     const star = document.createElement("span");
+
     star.className = "star";
     star.style.left = Math.random() * 100 + "%";
     star.style.top = Math.random() * 100 + "%";
     star.style.animationDelay = Math.random() * 4 + "s";
     star.style.animationDuration = (2 + Math.random() * 3) + "s";
+
     stars.appendChild(star);
 }
 
-/* RED INFERNO TRAIL */
+
+/* RED INFERNO MOUSE TRAIL */
 const canvas = document.getElementById("cursorTrail");
 const ctx = canvas.getContext("2d");
 
@@ -216,6 +241,8 @@ let sparks = [];
 let running = false;
 let last = null;
 
+
+/* CANVAS SIZE */
 function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
 
@@ -226,97 +253,146 @@ function resizeCanvas() {
 }
 
 resizeCanvas();
+
 window.addEventListener("resize", resizeCanvas);
 
+
+/* TRACK MOUSE MOVEMENT */
 window.addEventListener("pointermove", function(e) {
+
     const x = e.clientX;
     const y = e.clientY;
 
     if (last) {
+
         const dx = x - last.x;
         const dy = y - last.y;
+
         const distance = Math.hypot(dx, dy);
-        const steps = Math.min(8, Math.max(1, Math.ceil(distance / 12)));
+
+        const steps = Math.min(
+            6,
+            Math.max(1, Math.ceil(distance / 15))
+        );
 
         for (let i = 1; i <= steps; i++) {
+
             const t = i / steps;
+
             const px = last.x + dx * t;
             const py = last.y + dy * t;
 
-            trail.push({ x: px, y: py, life: 1 });
+            trail.push({
+                x: px,
+                y: py,
+                life: 1
+            });
 
-            if (Math.random() < .22 && sparks.length < 30) {
+            /* FLYING EMBERS */
+            if (Math.random() < .18 && sparks.length < 25) {
+
                 sparks.push({
                     x: px,
                     y: py,
+
                     vx: (Math.random() - .5) * 2,
                     vy: -Math.random() * 2,
+
                     life: 1,
-                    size: Math.random() * 1.5 + 1
+                    size: Math.random() * 1.8 + 1
                 });
             }
         }
+
     } else {
-        trail.push({ x, y, life: 1 });
+
+        trail.push({
+            x: x,
+            y: y,
+            life: 1
+        });
     }
 
     last = { x, y };
 
-    if (trail.length > 55) {
-        trail.splice(0, trail.length - 55);
+    /* LIMIT TRAIL POINTS */
+    if (trail.length > 45) {
+        trail.splice(0, trail.length - 45);
     }
 
     if (!running) {
         running = true;
         requestAnimationFrame(animateTrail);
     }
+
 });
 
+
+/* ANIMATE RED INFERNO */
 function animateTrail() {
+
     ctx.clearRect(0, 0, innerWidth, innerHeight);
 
+    /* FADE TRAIL */
     trail.forEach(p => p.life -= .035);
+
     trail = trail.filter(p => p.life > 0);
 
-    /* FLAME LIGHT */
+
+    /* RED INFERNO FLAME LIGHT */
     if (trail.length > 1) {
+
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
 
         for (let i = 1; i < trail.length; i++) {
+
             const a = trail[i - 1];
             const b = trail[i];
+
             const opacity = Math.min(a.life, b.life);
 
+            /* OUTER RED GLOW */
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(255,20,0,${opacity * .25})`;
+
+            ctx.strokeStyle = `rgba(255,0,0,${opacity * 0.25})`;
+            ctx.lineWidth = 13;
+            ctx.stroke();
+
+
+            /* ORANGE FLAME */
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+
+            ctx.strokeStyle = `rgba(255,75,10,${opacity * 0.8})`;
             ctx.lineWidth = 6;
             ctx.stroke();
 
+
+            /* BRIGHT HOT CENTER */
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(255,100,15,${opacity * .85})`;
-            ctx.lineWidth = 2.5;
+
+            ctx.strokeStyle = `rgba(255,220,190,${opacity})`;
+            ctx.lineWidth = 2;
             ctx.stroke();
 
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(255,240,220,${opacity})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
         }
     }
 
+
     /* FLYING EMBERS */
     for (let i = sparks.length - 1; i >= 0; i--) {
+
         const s = sparks[i];
 
         s.x += s.vx;
         s.y += s.vy;
+
         s.vy += .03;
         s.life -= .035;
 
@@ -326,19 +402,37 @@ function animateTrail() {
         }
 
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.size * s.life, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255,${Math.floor(60 + 150 * s.life)},15,${s.life})`;
+
+        ctx.arc(
+            s.x,
+            s.y,
+            s.size * s.life,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle =
+            `rgba(255,${Math.floor(60 + 150 * s.life)},15,${s.life})`;
+
         ctx.fill();
     }
 
+
+    /* CONTINUE ANIMATION ONLY WHEN NEEDED */
     if (trail.length || sparks.length) {
+
         requestAnimationFrame(animateTrail);
+
     } else {
+
         running = false;
         last = null;
+
         ctx.clearRect(0, 0, innerWidth, innerHeight);
     }
+
 }
+
 </script>
 
 </body>
