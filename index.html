@@ -4,7 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Kray777</title>
 
 <style>
@@ -21,7 +20,6 @@ body {
     overflow: hidden;
 }
 
-/* VIDEO BACKGROUND */
 .video-background {
     position: fixed;
     inset: 0;
@@ -34,7 +32,6 @@ body {
     object-fit: cover;
 }
 
-/* DARK OVERLAY */
 .video-background::after {
     content: "";
     position: absolute;
@@ -42,7 +39,6 @@ body {
     background: rgba(0,0,0,0.35);
 }
 
-/* CONTENT */
 .content {
     height: 100vh;
     display: flex;
@@ -57,7 +53,7 @@ body {
 h1 {
     font-size: clamp(40px, 8vw, 90px);
     letter-spacing: 12px;
-    text-shadow: 0 0 12px white, 0 0 30px rgba(255,255,255,.5);
+    text-shadow: 0 0 12px white;
 }
 
 p {
@@ -66,7 +62,7 @@ p {
     color: #ccc;
 }
 
-/* MOUSE TRAIL */
+/* THIN MOUSE TRAIL */
 #cursorTrail {
     position: fixed;
     inset: 0;
@@ -95,74 +91,51 @@ p {
 
 <script>
 const canvas = document.getElementById("cursorTrail");
-const ctx = canvas.getContext("2d", { alpha: true });
+const ctx = canvas.getContext("2d");
 
 let points = [];
-const lifetime = 500;
-let lastFrame = 0;
-let lastMouse = null;
+let animationRunning = false;
 
 function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     canvas.width = innerWidth * dpr;
     canvas.height = innerHeight * dpr;
-
-    canvas.style.width = innerWidth + "px";
-    canvas.style.height = innerHeight + "px";
-
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
 resize();
 window.addEventListener("resize", resize);
 
-window.addEventListener("pointermove", e => {
-    const current = { x: e.clientX, y: e.clientY };
+window.addEventListener("pointermove", (e) => {
+    points.push({
+        x: e.clientX,
+        y: e.clientY,
+        life: 1
+    });
 
-    if (!lastMouse) {
-        lastMouse = current;
-        points.push({ ...current, age: 0 });
-        return;
+    if (points.length > 35) {
+        points.shift();
     }
 
-    const dx = current.x - lastMouse.x;
-    const dy = current.y - lastMouse.y;
-    const distance = Math.hypot(dx, dy);
-
-    const steps = Math.max(1, Math.ceil(distance / 8));
-
-    for (let i = 1; i <= steps; i++) {
-        const t = i / steps;
-
-        points.push({
-            x: lastMouse.x + dx * t,
-            y: lastMouse.y + dy * t,
-            age: 0
-        });
-    }
-
-    lastMouse = current;
-
-    if (points.length > 180) {
-        points.splice(0, points.length - 180);
+    if (!animationRunning) {
+        animationRunning = true;
+        requestAnimationFrame(animate);
     }
 });
 
-function animate(time) {
-    const delta = lastFrame ? Math.min(time - lastFrame, 40) : 16;
-    lastFrame = time;
-
+function animate() {
     ctx.clearRect(0, 0, innerWidth, innerHeight);
 
-    points.forEach(p => p.age += delta);
-    points = points.filter(p => p.age < lifetime);
+    for (let i = 0; i < points.length; i++) {
+        points[i].life -= 0.035;
+    }
+
+    points = points.filter(p => p.life > 0);
 
     if (points.length > 1) {
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
-
-        // Draw the entire soft trail in one path
         ctx.beginPath();
         ctx.moveTo(points[0].x, points[0].y);
 
@@ -170,28 +143,18 @@ function animate(time) {
             ctx.lineTo(points[i].x, points[i].y);
         }
 
-        const newest = points[points.length - 1];
-        const fade = Math.max(0, 1 - newest.age / lifetime);
-
-        // Soft wide light
-        ctx.strokeStyle = `rgba(255,255,255,${fade * 0.22})`;
-        ctx.lineWidth = 20;
-        ctx.shadowBlur = 14;
-        ctx.shadowColor = "white";
-        ctx.stroke();
-
-        // Bright center line
-        ctx.shadowBlur = 0;
-        ctx.strokeStyle = `rgba(255,255,255,${fade * 0.85})`;
-        ctx.lineWidth = 4;
+        ctx.strokeStyle = "rgba(255,255,255,0.8)";
+        ctx.lineWidth = 2;
         ctx.stroke();
     }
 
-    ctx.shadowBlur = 0;
-    requestAnimationFrame(animate);
+    if (points.length > 0) {
+        requestAnimationFrame(animate);
+    } else {
+        animationRunning = false;
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+    }
 }
-
-requestAnimationFrame(animate);
 </script>
 
 </body>
