@@ -68,7 +68,7 @@ p {
     color: #ccc;
 }
 
-/* WHITE GLOWING MOUSE EFFECT */
+/* WHITE LIGHT TRAIL */
 #cursorTrail {
     position: fixed;
     inset: 0;
@@ -95,7 +95,7 @@ p {
     <p>WELCOME TO MY WEBSITE</p>
 </div>
 
-<!-- MOUSE EFFECT -->
+<!-- LIGHT TRAIL CANVAS -->
 <canvas id="cursorTrail"></canvas>
 
 <script>
@@ -103,7 +103,8 @@ const canvas = document.getElementById("cursorTrail");
 const ctx = canvas.getContext("2d");
 
 let points = [];
-const lifetime = 700;
+const lifetime = 850;
+let lastTime = 0;
 
 function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -120,37 +121,79 @@ function resizeCanvas() {
 resizeCanvas();
 window.addEventListener("resize", resizeCanvas);
 
+/* CONTINUOUS MOUSE TRACKING */
 window.addEventListener("pointermove", (e) => {
-    points.push({
-        x: e.clientX,
-        y: e.clientY,
-        age: 0
-    });
+    const last = points[points.length - 1];
+
+    if (!last) {
+        points.push({
+            x: e.clientX,
+            y: e.clientY,
+            age: 0
+        });
+        return;
+    }
+
+    const dx = e.clientX - last.x;
+    const dy = e.clientY - last.y;
+    const distance = Math.hypot(dx, dy);
+
+    // Smooth interpolation for fast mouse movement
+    const steps = Math.max(1, Math.ceil(distance / 2));
+
+    for (let i = 1; i <= steps; i++) {
+        const t = i / steps;
+
+        points.push({
+            x: last.x + dx * t,
+            y: last.y + dy * t,
+            age: 0
+        });
+    }
+
+    // Limit memory usage
+    if (points.length > 1500) {
+        points.splice(0, points.length - 1500);
+    }
 });
 
-function drawTrail() {
+/* SMOOTH WHITE GLOWING TRAIL */
+function drawTrail(timestamp) {
+    const delta = lastTime
+        ? Math.min(timestamp - lastTime, 40)
+        : 16;
+
+    lastTime = timestamp;
+
     ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-    points.forEach(point => point.age += 16);
+    points.forEach(point => {
+        point.age += delta;
+    });
+
     points = points.filter(point => point.age < lifetime);
 
     if (points.length > 1) {
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
         for (let i = 1; i < points.length; i++) {
-            const a = points[i - 1];
-            const b = points[i];
+            const previous = points[i - 1];
+            const current = points[i];
 
-            const fade = Math.max(0, 1 - b.age / lifetime);
-            const distance = Math.hypot(b.x - a.x, b.y - a.y);
+            const fade = Math.max(
+                0,
+                1 - ((previous.age + current.age) / 2) / lifetime
+            );
 
-            if (distance > 100) continue;
+            if (fade <= 0) continue;
 
-            // OUTER SOFT GLOW
+            // EXTRA WIDE OUTER GLOW
             ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.lineCap = "round";
-            ctx.lineJoin = "round";
-            ctx.lineWidth = 30 * fade;
+            ctx.moveTo(previous.x, previous.y);
+            ctx.lineTo(current.x, current.y);
+
+            ctx.lineWidth = 36 * fade;
             ctx.strokeStyle = `rgba(255,255,255,${fade * 0.12})`;
             ctx.shadowBlur = 35;
             ctx.shadowColor = "#ffffff";
@@ -158,21 +201,23 @@ function drawTrail() {
 
             // THICK WHITE LIGHT
             ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.lineWidth = 17 * fade;
+            ctx.moveTo(previous.x, previous.y);
+            ctx.lineTo(current.x, current.y);
+
+            ctx.lineWidth = 20 * fade;
             ctx.strokeStyle = `rgba(255,255,255,${fade * 0.35})`;
-            ctx.shadowBlur = 22;
+            ctx.shadowBlur = 25;
             ctx.shadowColor = "#ffffff";
             ctx.stroke();
 
-            // BRIGHT CENTER
+            // BRIGHT SILKY CENTER
             ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
+            ctx.moveTo(previous.x, previous.y);
+            ctx.lineTo(current.x, current.y);
+
             ctx.lineWidth = 5 * fade;
             ctx.strokeStyle = `rgba(255,255,255,${fade * 0.95})`;
-            ctx.shadowBlur = 14;
+            ctx.shadowBlur = 15;
             ctx.shadowColor = "#ffffff";
             ctx.stroke();
         }
@@ -182,7 +227,7 @@ function drawTrail() {
     requestAnimationFrame(drawTrail);
 }
 
-drawTrail();
+requestAnimationFrame(drawTrail);
 </script>
 
 </body>
