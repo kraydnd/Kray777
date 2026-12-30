@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Kray777</title>
 
 <style>
@@ -17,10 +18,10 @@ body {
     background: black;
     color: white;
     font-family: Arial, sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
+    overflow: hidden;
 }
 
+/* VIDEO BACKGROUND */
 .video-background {
     position: fixed;
     inset: 0;
@@ -35,21 +36,22 @@ body {
     object-fit: cover;
 }
 
+/* DARK OVERLAY */
 .video-background::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(0,0,0,0.35);
+    background: rgba(0,0,0,0.25);
 }
 
+/* WEBSITE CONTENT */
 .content {
-    min-height: 100vh;
+    height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
     text-align: center;
-    padding: 25px;
 }
 
 h1 {
@@ -58,96 +60,27 @@ h1 {
     text-shadow: 0 0 20px white;
 }
 
-.subtitle {
+p {
     margin-top: 15px;
     letter-spacing: 5px;
     color: #ccc;
 }
-
-.discord-card {
-    width: min(350px, 90vw);
-    margin-top: 35px;
-    padding: 25px;
-    background: rgba(10,10,10,0.78);
-    border: 1px solid rgba(255,255,255,0.3);
-    border-radius: 18px;
-    backdrop-filter: blur(12px);
-    box-shadow: 0 0 25px rgba(255,255,255,0.12);
-}
-
-.discord-card h2 {
-    font-size: 20px;
-    letter-spacing: 3px;
-    margin-bottom: 20px;
-}
-
-.avatar {
-    width: 95px;
-    height: 95px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid white;
-    box-shadow: 0 0 20px rgba(255,255,255,0.4);
-    margin-bottom: 15px;
-}
-
-.profile-name {
-    font-size: 21px;
-    font-weight: bold;
-    margin-bottom: 8px;
-}
-
-.profile-id {
-    font-size: 12px;
-    color: #aaa;
-    overflow-wrap: anywhere;
-    margin-bottom: 10px;
-}
-
 </style>
 </head>
 
 <body>
 
-<!-- VIDEO BACKGROUND -->
+<!-- MP4 BACKGROUND -->
 <div class="video-background">
     <video autoplay muted loop playsinline>
         <source src="celestial-veil.960x540.mp4" type="video/mp4">
     </video>
 </div>
 
-<!-- MAIN CONTENT -->
+<!-- WEBSITE TEXT -->
 <div class="content">
-
     <h1>Kray4u</h1>
-
-    <p class="subtitle">WELCOME TO MY WEBSITE</p>
-
-    <!-- DISCORD PROFILE -->
-    <div class="discord-card">
-
-        <h2>DISCORD PROFILE</h2>
-
-        <img
-            src="YOUR-AVATAR-URL"
-            class="avatar"
-            alt="Discord Avatar"
-        >
-
-        <div class="profile-name">
-            YOUR NAME
-        </div>
-
-        <div style="color:#ccc;margin-bottom:10px;">
-            @YOUR_USERNAME
-        </div>
-
-        <div class="profile-id">
-            ID: YOUR_DISCORD_ID
-        </div>
-
-    </div>
-
+    <p>WELCOME TO MY WEBSITE</p>
 </div>
 
 </body>
