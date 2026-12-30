@@ -7,6 +7,59 @@
 <title>Kray777</title>
 
 <style>
+    
+/* KRAY777 HEART & VIEWS */
+.site-stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin-top: 25px;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+}
+
+#heartButton {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+#heartButton svg,
+.stat-item svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
+
+#heartButton.liked svg {
+    fill: white;
+}
+
+#heartButton:disabled {
+    cursor: default;
+}
+
+.stat-number {
+    font-size: 14px;
+    color: white;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -181,11 +234,103 @@ p {
 <div class="content">
     <h1>Kray4u</h1>
     <p>WELCOME TO MY WEBSITE</p>
+
+    
+<div class="site-stats">
+
+    <button id="heartButton" aria-label="Give heart">
+        <svg viewBox="0 0 24 24">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+        </svg>
+        <span class="stat-number" id="heartCount">0</span>
+    </button>
+
+    <div class="stat-item">
+        <svg viewBox="0 0 24 24">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+            <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <span class="stat-number" id="viewCount">0</span>
+    </div>
+
+</div>
+
 </div>
 
 <canvas id="cursorTrail"></canvas>
 
 <script>
+
+    
+const COUNTER_URL = "https://kray777-counter.kraycodm026.workers.dev";
+
+const heartButton = document.getElementById("heartButton");
+const heartCount = document.getElementById("heartCount");
+const viewCount = document.getElementById("viewCount");
+
+let visitorId = localStorage.getItem("kray777_visitor_id");
+
+if (!visitorId) {
+    visitorId = crypto.randomUUID();
+    localStorage.setItem("kray777_visitor_id", visitorId);
+}
+
+async function loadStats() {
+    try {
+        const response = await fetch(COUNTER_URL + "/stats");
+        if (!response.ok) throw new Error("Stats unavailable");
+
+        const data = await response.json();
+
+        heartCount.textContent = data.hearts;
+        viewCount.textContent = data.views;
+    } catch (error) {
+        console.error("Counter error:", error);
+    }
+}
+
+async function giveHeart() {
+    if (localStorage.getItem("kray777_liked") === "yes") {
+        heartButton.classList.add("liked");
+        heartButton.disabled = true;
+        return;
+    }
+
+    heartButton.disabled = true;
+
+    try {
+        const response = await fetch(COUNTER_URL + "/heart", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ visitorId })
+        });
+
+        if (!response.ok) throw new Error("Heart failed");
+
+        const data = await response.json();
+
+        heartCount.textContent = data.hearts;
+
+        localStorage.setItem("kray777_liked", "yes");
+        heartButton.classList.add("liked");
+
+    } catch (error) {
+        console.error("Heart error:", error);
+        heartButton.disabled = false;
+    }
+}
+
+if (localStorage.getItem("kray777_liked") === "yes") {
+    heartButton.classList.add("liked");
+    heartButton.disabled = true;
+}
+
+heartButton.addEventListener("click", giveHeart);
+
+loadStats();
+
 /* CREATE STARS */
 const stars = document.getElementById("stars");
 
@@ -258,6 +403,9 @@ function draw() {
     }
 }
 </script>
+    
+
+    
 
 </body>
 </html>
