@@ -20,10 +20,17 @@ body * {
 /* KRAY777 HEART & VIEWS */
 .site-stats {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 22px;
-    margin-top: 25px;
+    gap: 12px;
+
+    margin-top: 0;
+    padding-left: 15px;
+    min-width: 85px;
+
+    border-left: 1px solid rgba(255,255,255,0.35);
+
     color: #fff;
     font-family: Arial, sans-serif;
 }
@@ -240,9 +247,13 @@ p {
     position: fixed;
     bottom: 20px;
     left: 20px;
-    width: 325px;
+    width: 430px;
     padding: 15px 17px;
     box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
 
     background: rgba(255, 255, 255, 0.06);
     backdrop-filter: blur(12px);
@@ -257,7 +268,7 @@ p {
 
     z-index: 20;
 }
-
+    
 .kray-top {
     display: flex;
     justify-content: space-between;
@@ -353,9 +364,30 @@ p {
     .kray-player {
         bottom: 12px;
         left: 12px;
-        width: 290px;
-        max-width: calc(100% - 24px);
-        padding: 13px 14px;
+        width: calc(100% - 24px);
+        max-width: 430px;
+        padding: 13px 10px;
+        gap: 8px;
+    }
+
+    .kray-player-main {
+    flex: 1;
+    min-width: 0;
+    }
+
+    .site-stats {
+        min-width: 65px;
+        padding-left: 8px;
+        gap: 12px;
+    }
+
+    .stat-item {
+        gap: 5px;
+        font-size: 12px;
+    }
+
+    .stat-number {
+        font-size: 12px;
     }
 }
 
@@ -488,6 +520,8 @@ body {
     
 <!-- KRAY4U MUSIC PLAYER -->
 <div class="kray-player">
+    
+    <div class="kray-player-main">
 
     <div class="kray-top">
         <span>Listening to</span>
@@ -552,20 +586,8 @@ body {
         loop>
     </audio>
 
-</div>
+</div> <!-- End of kray-player-main -->
 
-
-<div class="background-glow"></div>
-<div class="smoke one"></div>
-<div class="smoke two"></div>
-
-<div id="stars"></div>
-
-<div class="content">
-    <h1>Kray4u</h1>
-    <p>ABOVE ALL GODS!</p>
-
-    
 <div class="site-stats">
 
     <button id="heartButton" aria-label="Give heart">
@@ -583,7 +605,21 @@ body {
         <span class="stat-number" id="viewCount">0</span>
     </div>
 
- </div> <!-- End of site-stats -->
+</div> <!-- End of site-stats -->
+
+</div> <!-- End of kray-player -->
+
+
+<div class="background-glow"></div>
+<div class="smoke one"></div>
+<div class="smoke two"></div>
+
+<div id="stars"></div>
+
+<div class="content">
+    <h1>Kray4u</h1>
+    <p>ABOVE ALL GODS!</p>
+
 
 <!-- KRAY4U ENTER BUTTON -->
 <div class="enter-container">
