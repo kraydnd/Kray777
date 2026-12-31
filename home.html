@@ -1,1 +1,365 @@
-home.html.
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kray4u | Connect With Me</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ min-height:100vh;background:#080808;color:white;
+ font-family:Arial,sans-serif;overflow-x:hidden;
+}
+.video-background{
+ position:fixed;inset:0;z-index:-2;overflow:hidden;
+}
+.video-background video{
+ width:100%;height:100%;object-fit:cover;
+}
+.video-shade{
+ position:fixed;inset:0;z-index:-1;
+ background:rgba(0,0,0,.2);
+}
+.page{
+ min-height:100vh;display:flex;flex-direction:column;
+ padding:28px clamp(18px,5vw,76px);
+}
+.back-link{
+ display:inline-block;color:white;text-decoration:none;
+ font-size:12px;font-weight:bold;letter-spacing:2px;
+ padding:12px 18px;border:1px solid #777;
+ border-radius:30px;background:rgba(0,0,0,.2);
+}
+main{
+ flex:1;display:flex;flex-direction:column;
+ justify-content:center;padding:35px 0;
+}
+.heading{text-align:center;margin-bottom:45px}
+.eyebrow{
+ font-size:10px;letter-spacing:6px;
+ color:#bbb;margin-bottom:14px;
+}
+h1{
+ font-size:clamp(28px,4vw,48px);
+ letter-spacing:8px;font-weight:500;
+ text-transform:uppercase;
+}
+.subtitle{
+ margin-top:14px;font-size:12px;
+ letter-spacing:1.5px;color:#ccc;
+}
+
+/* SOCIAL CAROUSEL */
+.carousel-wrap{
+ position:relative;width:min(100%,1240px);
+ margin:auto;padding:0 50px;
+}
+.viewport{overflow:hidden;padding:10px 2px 20px}
+.track{
+ display:flex;gap:18px;
+ transition:transform .5s ease;
+}
+.card{
+ position:relative;isolation:isolate;
+ flex:0 0 calc((100% - 54px)/4);
+ min-width:0;height:340px;
+ display:flex;flex-direction:column;
+ justify-content:flex-end;align-items:center;
+ gap:13px;padding:20px 10px;
+ color:white;text-decoration:none;
+ border:1px solid rgba(255,255,255,.55);
+ border-radius:18px;
+ background:linear-gradient(145deg,
+ rgba(255,255,255,.17),rgba(0,0,0,.2));
+ backdrop-filter:blur(13px);
+ overflow:hidden;transition:.3s;
+}
+.card:hover{
+ transform:translateY(-7px);
+ border-color:white;
+ background:rgba(255,255,255,.2);
+}
+.logo{
+ width:58px;height:58px;
+ display:grid;place-items:center;
+ border:1px solid rgba(255,255,255,.55);
+ border-radius:17px;
+ background:rgba(0,0,0,.2);
+ font-size:30px;
+}
+.name{
+ font-size:11px;font-weight:bold;
+ letter-spacing:2px;text-transform:uppercase;
+}
+.hint{
+ font-size:8px;letter-spacing:1.3px;
+ color:#aaa;text-transform:uppercase;
+}
+
+/* TIKTOK BANNER */
+.tiktok{padding:0}
+.tiktok-banner{
+ position:absolute;top:0;left:0;width:100%;
+ height:59%;overflow:hidden;
+ border-radius:17px 17px 0 0;
+ background:#111;
+}
+.tiktok-banner video{
+ width:100%;height:100%;object-fit:cover;
+ display:block;
+}
+.tiktok-banner:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(transparent 55%,rgba(0,0,0,.4));
+ pointer-events:none;
+}
+.tiktok-profile{
+ position:absolute;z-index:3;
+ width:68px;height:68px;
+ top:calc(59% - 34px);left:17px;
+ border-radius:50%;
+ object-fit:cover;
+ border:3px solid white;
+ box-shadow:0 5px 18px #000;
+}
+.tiktok-info{
+ position:absolute;z-index:4;
+ left:0;right:0;bottom:23px;
+ display:flex;flex-direction:column;
+ align-items:center;gap:9px;
+ pointer-events:none;
+}
+.tiktok-logo{
+ width:58px;height:58px;
+ border:1px solid rgba(255,255,255,.6);
+ border-radius:17px;
+ display:grid;place-items:center;
+ background:rgba(0,0,0,.25);
+ font-size:30px;
+}
+.tiktok .name{font-size:11px}
+.tiktok .hint{font-size:8px}
+
+/* ARROWS */
+.arrow{
+ position:absolute;top:50%;
+ transform:translateY(-50%);
+ width:42px;height:42px;
+ border-radius:50%;
+ border:1px solid #888;
+ background:rgba(0,0,0,.3);
+ color:white;font-size:24px;
+ cursor:pointer;z-index:5;
+}
+.prev{left:0}
+.next{right:0}
+.arrow:disabled{opacity:.25;cursor:default}
+.dots{
+ display:flex;justify-content:center;
+ gap:8px;margin-top:12px;
+}
+.dot{
+ width:6px;height:6px;border:0;
+ border-radius:10px;background:#666;
+ cursor:pointer;
+}
+.dot.active{width:20px;background:white}
+footer{
+ text-align:center;padding:15px;
+ color:#888;font-size:9px;
+ letter-spacing:3px;
+}
+
+@media(max-width:900px){
+ .card{flex-basis:calc((100% - 36px)/3)}
+}
+@media(max-width:620px){
+ .page{padding:18px 14px}
+ .heading{margin-bottom:22px}
+ h1{font-size:27px;letter-spacing:4px}
+ .carousel-wrap{padding:0 37px}
+ .track{gap:12px}
+ .card{flex-basis:100%;height:300px}
+ .arrow{width:32px;height:32px}
+ .tiktok-profile{
+  width:56px;height:56px;
+  top:calc(59% - 28px);left:12px;
+ }
+ .tiktok-info{bottom:20px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="video-background">
+ <video autoplay muted loop playsinline>
+  <source src="./2bg.mp4" type="video/mp4">
+ </video>
+</div>
+<div class="video-shade"></div>
+
+<div class="page">
+
+<header>
+ <a href="./main.html" class="back-link">
+  ← &nbsp; BACK TO HOME
+ </a>
+</header>
+
+<main>
+
+<div class="heading">
+ <p class="eyebrow">FIND ME AROUND THE WEB</p>
+ <h1>CONNECT WITH ME</h1>
+ <p class="subtitle">A little space for all my socials.</p>
+</div>
+
+<section class="carousel-wrap">
+
+<button class="arrow prev" id="prev">‹</button>
+
+<div class="viewport" id="viewport">
+<div class="track" id="track">
+
+<!-- DISCORD -->
+<a href="#" class="card">
+ <div class="logo">◉</div>
+ <span class="name">Discord</span>
+ <span class="hint">Join the community</span>
+</a>
+
+<!-- INSTAGRAM -->
+<a href="#" class="card">
+ <div class="logo">◎</div>
+ <span class="name">Instagram</span>
+ <span class="hint">Photos & moments</span>
+</a>
+
+<!-- FACEBOOK -->
+<a href="#" class="card">
+ <div class="logo">f</div>
+ <span class="name">Facebook</span>
+ <span class="hint">Updates & stories</span>
+</a>
+
+<!-- THREADS -->
+<a href="#" class="card">
+ <div class="logo">@</div>
+ <span class="name">Threads</span>
+ <span class="hint">Thoughts & conversations</span>
+</a>
+
+<!-- SPOTIFY -->
+<a href="#" class="card">
+ <div class="logo">≋</div>
+ <span class="name">Spotify</span>
+ <span class="hint">What I'm listening to</span>
+</a>
+
+<!-- TIKTOK -->
+<a href="#" class="card tiktok">
+
+ <div class="tiktok-banner">
+  <video autoplay muted loop playsinline preload="auto">
+   <source src="./tiktokbanner.mov" type="video/quicktime">
+  </video>
+ </div>
+
+ <img
+  src="./tiktokpfp.webp"
+  class="tiktok-profile"
+  alt="TikTok Profile">
+
+ <div class="tiktok-info">
+  <div class="tiktok-logo">♪</div>
+  <span class="name">TIKTOK</span>
+  <span class="hint">SHORT VIDEOS & EDITS</span>
+ </div>
+
+</a>
+
+</div>
+</div>
+
+<button class="arrow next" id="next">›</button>
+<div class="dots" id="dots"></div>
+
+</section>
+</main>
+
+<footer>MORE LINKS COMING SOON</footer>
+
+</div>
+
+<script>
+const track=document.getElementById("track");
+const viewport=document.getElementById("viewport");
+const prev=document.getElementById("prev");
+const next=document.getElementById("next");
+const dots=document.getElementById("dots");
+
+let index=0;
+
+function visible(){
+ if(window.innerWidth<=620)return 1;
+ if(window.innerWidth<=900)return 3;
+ return 4;
+}
+
+function maxIndex(){
+ return Math.max(0,track.children.length-visible());
+}
+
+function step(){
+ return track.children[0].getBoundingClientRect().width+
+ parseFloat(getComputedStyle(track).gap);
+}
+
+function update(){
+ index=Math.max(0,Math.min(index,maxIndex()));
+ track.style.transform=`translateX(${-index*step()}px)`;
+ prev.disabled=index===0;
+ next.disabled=index===maxIndex();
+
+ [...dots.children].forEach((d,i)=>{
+  d.classList.toggle("active",i===index);
+ });
+}
+
+function makeDots(){
+ dots.innerHTML="";
+ for(let i=0;i<=maxIndex();i++){
+  let d=document.createElement("button");
+  d.className="dot";
+  d.onclick=()=>{index=i;update()};
+  dots.appendChild(d);
+ }
+ update();
+}
+
+prev.onclick=()=>{index--;update()};
+next.onclick=()=>{index++;update()};
+
+let start=0;
+viewport.addEventListener("touchstart",e=>{
+ start=e.touches[0].clientX;
+},{passive:true});
+
+viewport.addEventListener("touchend",e=>{
+ let diff=e.changedTouches[0].clientX-start;
+ if(Math.abs(diff)>45){
+  index+=diff<0?1:-1;
+  update();
+ }
+},{passive:true});
+
+window.addEventListener("resize",makeDots);
+makeDots();
+</script>
+
+</body>
+</html>
