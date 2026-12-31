@@ -2,36 +2,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exclsv Kray</title>
 
-    <title>Exclsv Kray</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    <style>
+html, body {
+    width: 100%;
+    min-height: 100%;
+    background: black;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    color: white;
+}
 
 /* BACK TO HOME BUTTON */
-
 .back-home {
     position: fixed;
     top: 30px;
     left: 35px;
     z-index: 100;
-
     color: white;
     text-decoration: none;
-
-    font-family: Arial, sans-serif;
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 3px;
-
     padding: 12px 18px;
     border: 1px solid rgba(255,255,255,0.5);
     border-radius: 30px;
-
     background: rgba(0,0,0,0.25);
     backdrop-filter: blur(8px);
-
     transition: all 0.3s ease;
 }
 
@@ -40,21 +46,8 @@
     border-color: white;
     box-shadow: 0 0 15px rgba(255,255,255,0.4);
 }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
 
-        html, body {
-            width: 100%;
-            min-height: 100%;
-            background: black;
-            overflow: hidden;
-        }
-
-        /* MAIN BACKGROUND VIDEO */
+/* MAIN BACKGROUND VIDEO */
 .video-background {
     position: fixed;
     inset: 0;
@@ -63,38 +56,585 @@
     z-index: 0;
     overflow: hidden;
     background: black;
+    pointer-events: none;
 }
 
 .video-background video {
     position: absolute;
     top: 50%;
     left: 50%;
-
     width: 100vh;
     height: 100vw;
-
     object-fit: cover;
-
     transform: translate(-50%, -50%) rotate(-90deg);
     transform-origin: center;
 }
-    </style>
+
+.video-shade {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: rgba(0,0,0,0.25);
+    pointer-events: none;
+}
+
+/* SOCIAL MEDIA SECTION */
+.social-page {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 85px 35px 35px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 6px;
+    color: rgba(255,255,255,.7);
+    margin-bottom: 14px;
+}
+
+.heading h1 {
+    font-size: clamp(28px,4vw,46px);
+    font-weight: 500;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+}
+
+.subtitle {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: rgba(255,255,255,.75);
+    margin-top: 13px;
+}
+
+/* CAROUSEL */
+.carousel-wrap {
+    position: relative;
+    width: min(100%, 1250px);
+    margin: 0 auto;
+    padding: 0 52px;
+}
+
+.viewport {
+    width: 100%;
+    overflow: hidden;
+    padding: 12px 2px 22px;
+    touch-action: pan-y;
+}
+
+.track {
+    display: flex;
+    gap: 18px;
+    transition: transform .55s cubic-bezier(.2,.75,.25,1);
+    will-change: transform;
+}
+
+.social-card {
+    position: relative;
+    flex: 0 0 calc((100% - 54px)/4);
+    min-width: 0;
+    height: clamp(260px, 39vh, 345px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 13px;
+    padding: 20px 10px;
+    text-align: center;
+    text-decoration: none;
+    color: white;
+    border: 1px solid rgba(255,255,255,.56);
+    border-radius: 18px;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.17),
+        rgba(0,0,0,.25)
+    );
+    backdrop-filter: blur(13px);
+    -webkit-backdrop-filter: blur(13px);
+    overflow: hidden;
+    transition: .3s;
+}
+
+.social-card:hover {
+    transform: translateY(-7px);
+    border-color: white;
+    background: rgba(255,255,255,.19);
+    box-shadow: 0 12px 35px rgba(255,255,255,.08);
+}
+
+.logo-box {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 17px;
+    background: rgba(0,0,0,.22);
+    font-size: 29px;
+}
+
+.logo-box svg {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: white;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.social-name {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.social-hint {
+    font-size: 8px;
+    letter-spacing: 1.3px;
+    color: rgba(255,255,255,.58);
+    text-transform: uppercase;
+    margin-top: -7px;
+}
+
+/* TIKTOK CARD */
+.tiktok-card {
+    padding: 0;
+    justify-content: flex-end;
+}
+
+.tiktok-banner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 59%;
+    overflow: hidden;
+    border-radius: 17px 17px 0 0;
+    background: #111;
+}
+
+.tiktok-banner video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+.tiktok-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        transparent 55%,
+        rgba(0,0,0,.4)
+    );
+    pointer-events: none;
+}
+
+.tiktok-profile {
+    position: absolute;
+    z-index: 3;
+    width: 66px;
+    height: 66px;
+    left: 17px;
+    top: calc(59% - 33px);
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    box-shadow: 0 5px 20px rgba(0,0,0,.5);
+}
+
+.tiktok-info {
+    position: absolute;
+    z-index: 4;
+    left: 10px;
+    right: 10px;
+    bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    pointer-events: none;
+}
+
+.tiktok-logo {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 17px;
+    background: rgba(0,0,0,.25);
+}
+
+.tiktok-logo svg {
+    width: 30px;
+    height: 30px;
+    stroke: white;
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tiktok-card .social-name {
+    font-size: 11px;
+}
+
+.tiktok-card .social-hint {
+    font-size: 8px;
+    margin: 0;
+}
+
+/* NAVIGATION ARROWS */
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.65);
+    background: rgba(0,0,0,.25);
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.arrow:hover {
+    background: rgba(255,255,255,.18);
+}
+
+.arrow:disabled {
+    opacity: .25;
+    cursor: default;
+}
+
+.prev { left: 0; }
+.next { right: 0; }
+
+.dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255,255,255,.4);
+    cursor: pointer;
+}
+
+.dot.active {
+    width: 20px;
+    background: white;
+}
+
+.bottom-note {
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,.48);
+    padding: 15px;
+}
+
+/* TABLET */
+@media(max-width:900px) {
+    .social-card {
+        flex-basis: calc((100% - 36px)/3);
+    }
+}
+
+/* MOBILE */
+@media(max-width:620px) {
+    .back-home {
+        top: 17px;
+        left: 15px;
+        font-size: 10px;
+        padding: 9px 12px;
+    }
+
+    .social-page {
+        padding: 75px 14px 20px;
+    }
+
+    .heading {
+        margin-bottom: 20px;
+    }
+
+    .heading h1 {
+        font-size: 25px;
+        letter-spacing: 4px;
+    }
+
+    .eyebrow {
+        font-size: 8px;
+        letter-spacing: 4px;
+    }
+
+    .subtitle {
+        font-size: 10px;
+    }
+
+    .carousel-wrap {
+        padding: 0 36px;
+    }
+
+    .track {
+        gap: 12px;
+    }
+
+    .social-card {
+        flex-basis: 100%;
+        height: 300px;
+    }
+
+    .arrow {
+        width: 32px;
+        height: 32px;
+        font-size: 19px;
+    }
+
+    .tiktok-profile {
+        width: 56px;
+        height: 56px;
+        left: 12px;
+        top: calc(59% - 28px);
+    }
+
+    .tiktok-info {
+        bottom: 20px;
+    }
+
+    .bottom-note {
+        font-size: 8px;
+    }
+}
+</style>
 </head>
 
 <body>
 
+<!-- BACK TO HOME -->
 <a href="index.html" class="back-home">
     ← BACK TO HOME
 </a>
 
-    <!-- MAIN BACKGROUND -->
+<!-- BACKGROUND VIDEO -->
 <div class="video-background">
     <video autoplay muted loop playsinline preload="auto">
         <source src="./2bg.mp4" type="video/mp4">
-        Your browser does not support video.
     </video>
 </div>
 
+<div class="video-shade"></div>
+
+<!-- SOCIAL MEDIA CONTENT -->
+<div class="social-page">
+
+    <div class="heading">
+        <p class="eyebrow">FIND ME AROUND THE WEB</p>
+        <h1>CONNECT WITH ME</h1>
+        <p class="subtitle">A little space for all my socials.</p>
+    </div>
+
+    <section class="carousel-wrap">
+
+        <button class="arrow prev" id="prev">‹</button>
+
+        <div class="viewport" id="viewport">
+            <div class="track" id="track">
+
+                <!-- DISCORD -->
+                <a href="#" class="social-card">
+                    <div class="logo-box">◉</div>
+                    <span class="social-name">Discord</span>
+                    <span class="social-hint">Join the community</span>
+                </a>
+
+                <!-- INSTAGRAM -->
+                <a href="#" class="social-card">
+                    <div class="logo-box">◎</div>
+                    <span class="social-name">Instagram</span>
+                    <span class="social-hint">Photos & moments</span>
+                </a>
+
+                <!-- FACEBOOK -->
+                <a href="#" class="social-card">
+                    <div class="logo-box">
+                        <svg viewBox="0 0 48 48">
+                            <path d="M27 41V25h6l1-7h-7v-4c0-2 1-3 3-3h4V5h-6c-6 0-9 4-9 9v4h-5v7h5v16z"/>
+                        </svg>
+                    </div>
+                    <span class="social-name">Facebook</span>
+                    <span class="social-hint">Updates & stories</span>
+                </a>
+
+                <!-- THREADS -->
+                <a href="#" class="social-card">
+                    <div class="logo-box">@</div>
+                    <span class="social-name">Threads</span>
+                    <span class="social-hint">Thoughts & conversations</span>
+                </a>
+
+                <!-- SPOTIFY -->
+                <a href="#" class="social-card">
+                    <div class="logo-box">≋</div>
+                    <span class="social-name">Spotify</span>
+                    <span class="social-hint">What I'm listening to</span>
+                </a>
+
+                <!-- TIKTOK -->
+                <a href="#" class="social-card tiktok-card">
+
+                    <div class="tiktok-banner">
+                        <video autoplay muted loop playsinline preload="auto">
+                            <source src="./tiktokbanner.mov" type="video/quicktime">
+                        </video>
+                    </div>
+
+                    <img
+                        src="./tiktokpfp.webp"
+                        class="tiktok-profile"
+                        alt="TikTok profile picture"
+                    >
+
+                    <div class="tiktok-info">
+                        <div class="tiktok-logo">
+                            <svg viewBox="0 0 48 48">
+                                <path d="M28 7v21a8 8 0 1 1-7-8"/>
+                                <path d="M28 7c1 6 5 10 11 10"/>
+                            </svg>
+                        </div>
+
+                        <span class="social-name">TIKTOK</span>
+                        <span class="social-hint">SHORT VIDEOS & EDITS</span>
+                    </div>
+
+                </a>
+
+            </div>
+        </div>
+
+        <button class="arrow next" id="next">›</button>
+
+        <div class="dots" id="dots"></div>
+
+    </section>
+
+</div>
+
+<footer class="bottom-note">
+    MORE LINKS COMING SOON
+</footer>
+
+<script>
+const track = document.getElementById("track");
+const viewport = document.getElementById("viewport");
+const prev = document.getElementById("prev");
+const next = document.getElementById("next");
+const dots = document.getElementById("dots");
+
+let index = 0;
+
+function visibleCount() {
+    if (window.innerWidth <= 620) return 1;
+    if (window.innerWidth <= 900) return 3;
+    return 4;
+}
+
+function maxIndex() {
+    return Math.max(0, track.children.length - visibleCount());
+}
+
+function stepSize() {
+    return track.children[0].getBoundingClientRect().width +
+        parseFloat(getComputedStyle(track).gap || 0);
+}
+
+function updateCarousel() {
+    index = Math.max(0, Math.min(index, maxIndex()));
+
+    track.style.transform =
+        `translateX(${-index * stepSize()}px)`;
+
+    prev.disabled = index === 0;
+    next.disabled = index === maxIndex();
+
+    [...dots.children].forEach((dot, i) => {
+        dot.classList.toggle("active", i === index);
+    });
+}
+
+function createDots() {
+    dots.innerHTML = "";
+
+    for (let i = 0; i <= maxIndex(); i++) {
+        const dot = document.createElement("button");
+        dot.className = "dot";
+        dot.setAttribute("aria-label", "Go to slide " + (i + 1));
+
+        dot.onclick = () => {
+            index = i;
+            updateCarousel();
+        };
+
+        dots.appendChild(dot);
+    }
+
+    updateCarousel();
+}
+
+prev.onclick = () => {
+    index--;
+    updateCarousel();
+};
+
+next.onclick = () => {
+    index++;
+    updateCarousel();
+};
+
+let touchStart = 0;
+
+viewport.addEventListener("touchstart", e => {
+    touchStart = e.touches[0].clientX;
+}, { passive: true });
+
+viewport.addEventListener("touchend", e => {
+    const difference = e.changedTouches[0].clientX - touchStart;
+
+    if (Math.abs(difference) > 45) {
+        index += difference < 0 ? 1 : -1;
+        updateCarousel();
+    }
+}, { passive: true });
+
+window.addEventListener("resize", createDots);
+
+createDots();
+</script>
+
 </body>
 </html>
-
