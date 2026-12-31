@@ -349,6 +349,96 @@ p {
     }
 }
 
+/* KRAY4U - CELESTIAL ENTER BUTTON */
+
+.enter-container {
+    position: fixed;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: max-content;
+    z-index: 30;
+}
+
+.enter-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 204px;
+    height: 64px;
+
+    border: 2px solid #fff;
+    border-radius: 50px;
+
+    background: rgba(255,255,255,0.025);
+
+    color: #fff !important;
+    text-decoration: none !important;
+
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 7px;
+
+    box-shadow:
+        0 0 5px #fff,
+        0 0 12px rgba(255,255,255,.8),
+        0 0 25px rgba(255,255,255,.35),
+        inset 0 0 12px rgba(255,255,255,.12);
+
+    text-shadow: 0 0 10px white;
+
+    transition: all .3s ease;
+}
+
+.enter-button:hover {
+    background: rgba(255,255,255,.12);
+
+    box-shadow:
+        0 0 10px white,
+        0 0 25px white,
+        0 0 45px rgba(255,255,255,.6);
+
+    transform: scale(1.06);
+}
+
+.enter-line {
+    width: 65px;
+    height: 2px;
+    background: white;
+    box-shadow: 0 0 8px white;
+}
+
+.enter-sparkle {
+    color: white;
+    font-size: 20px;
+    text-shadow:
+        0 0 5px white,
+        0 0 12px white;
+}
+
+@media (max-width: 600px) {
+    .enter-container {
+        bottom: 35px;
+        gap: 7px;
+    }
+
+    .enter-button {
+        width: 165px;
+        height: 54px;
+        font-size: 15px;
+    }
+
+    .enter-line {
+        width: 30px;
+    }
+}
+
 </style>
 </head>
 
@@ -458,23 +548,9 @@ p {
         <span class="stat-number" id="viewCount">0</span>
     </div>
 
+ </div>
 
- </div> <!-- End of site-stats -->
-
-    <!-- ENTER BUTTON: INSERT HERE -->
-    <div class="enter-container">
-        <span class="enter-line"></span>
-        <span class="enter-sparkle">✦</span>
-
-        <a href="home.html" class="enter-button">
-            ENTER
-        </a>
-
-        <span class="enter-sparkle">✦</span>
-        <span class="enter-line"></span>
-    </div>
-
-</div> <!-- End of content -->
+</div>
 
 <canvas id="cursorTrail"></canvas>
 
