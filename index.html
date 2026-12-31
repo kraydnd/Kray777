@@ -75,11 +75,19 @@ body * {
     box-sizing: border-box;
 }
 
+html {
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
 body {
     background: #000;
     color: white;
     font-family: Arial, sans-serif;
-    overflow: hidden;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 /* VIDEO BACKGROUND */
@@ -177,7 +185,9 @@ body {
 .content {
     position: relative;
     z-index: 4;
-    height: 100vh;
+    min-height: 100vh;
+    height: auto;
+    padding: 80px 20px 180px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -422,22 +432,47 @@ p {
         0 0 12px white;
 }
 
+
+/* UNIVERSAL DESKTOP + MOBILE SCROLLING */
+
+html,
+body {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+.video-background {
+    position: fixed;
+    inset: 0;
+}
+
+.enter-container {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+    margin: 45px auto 30px;
+    z-index: 30;
+}
+
+.kray-player {
+    position: fixed;
+    z-index: 20;
+}
+
 @media (max-width: 600px) {
+    .content {
+        min-height: 100vh;
+        padding: 80px 15px 250px;
+    }
+
     .enter-container {
-        bottom: 220px;
-        gap: 7px;
-    }
-
-    .enter-button {
-        width: 165px;
-        height: 54px;
-        font-size: 15px;
-    }
-
-    .enter-line {
-        width: 30px;
+        margin-top: 45px;
     }
 }
+
+
 
 </style>
 </head>
