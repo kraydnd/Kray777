@@ -608,64 +608,75 @@ for (let i = 0; i < 30; i++) {
     stars.appendChild(star);
 }
 
-/* MOUSE TRAIL */
+
+/* KRAY4U BLUE-WHITE MAGICAL SPARKLE TRAIL */
+
 const canvas = document.getElementById("cursorTrail");
 const ctx = canvas.getContext("2d");
 
-let points = [];
-let running = false;
+let particles = [];
 
-function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    canvas.width = innerWidth * dpr;
-    canvas.height = innerHeight * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+function resizeCanvas() {
+    canvas.width = window.innerWidth * window.devicePixelRatio;
+    canvas.height = window.innerHeight * window.devicePixelRatio;
+
+    ctx.setTransform(
+        window.devicePixelRatio, 0, 0,
+        window.devicePixelRatio, 0, 0
+    );
 }
 
-resize();
-window.addEventListener("resize", resize);
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
 
-window.addEventListener("pointermove", e => {
-    points.push({
-        x: e.clientX,
-        y: e.clientY,
-        life: 1
-    });
-
-    if (points.length > 35) points.shift();
-
-    if (!running) {
-        running = true;
-        requestAnimationFrame(draw);
+document.addEventListener("mousemove", (e) => {
+    for (let i = 0; i < 4; i++) {
+        particles.push({
+            x: e.clientX + (Math.random() - 0.5) * 12,
+            y: e.clientY + (Math.random() - 0.5) * 12,
+            size: Math.random() * 4 + 2,
+            life: 1,
+            decay: Math.random() * 0.018 + 0.015,
+            vx: (Math.random() - 0.5) * 2,
+            vy: (Math.random() - 0.5) * 2
+        });
     }
 });
 
-function draw() {
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
+function drawSparkles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    points.forEach(p => p.life -= .035);
-    points = points.filter(p => p.life > 0);
+    particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= p.decay;
 
-    if (points.length > 1) {
-        ctx.lineCap = "round";
+        if (p.life > 0) {
+            ctx.save();
+            ctx.globalAlpha = p.life;
 
-        for (let i = 1; i < points.length; i++) {
+            ctx.shadowBlur = 18;
+            ctx.shadowColor = "#4A8FFF";
+
+            ctx.fillStyle = Math.random() > 0.5
+                ? "#FFFFFF"
+                : "#80BFFF";
+
             ctx.beginPath();
-            ctx.moveTo(points[i-1].x, points[i-1].y);
-            ctx.lineTo(points[i].x, points[i].y);
-            ctx.strokeStyle = `rgba(255,255,255,${points[i].life})`;
-            ctx.lineWidth = 2;
-            ctx.stroke();
-        }
-    }
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
 
-    if (points.length) {
-        requestAnimationFrame(draw);
-    } else {
-        running = false;
-        ctx.clearRect(0, 0, innerWidth, innerHeight);
-    }
+            ctx.restore();
+        }
+    });
+
+    particles = particles.filter(p => p.life > 0);
+
+    requestAnimationFrame(drawSparkles);
 }
+
+drawSparkles();
+
 </script>
     
 
